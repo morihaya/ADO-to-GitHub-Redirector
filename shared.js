@@ -11,27 +11,44 @@ const DEFAULT_SETTINGS = {
   excludeKeywords: 'moved_'
 };
 
-const ADO_REPO_URL_PATTERN = /https:\/\/dev\.azure\.com\/([^\/]+)\/([^\/]+)\/_git\/([^\/?#]+)/;
-
 function getSettings() {
   return chrome.storage.sync.get(DEFAULT_SETTINGS);
 }
 
 function isADORepoUrl(url) {
-  return typeof url === 'string' && ADO_REPO_URL_PATTERN.test(url);
+  return parseAdoUrl(url) !== null;
 }
 
 function parseAdoUrl(adoUrl) {
-  const match = adoUrl.match(ADO_REPO_URL_PATTERN);
-  if (!match) return null;
+  if (typeof adoUrl !== 'string') return null;
 
-  const [, adoOrg, projectName, repoName] = match;
-  return {
-    adoOrg,
-    projectName,
-    repoName,
-    isPullRequest: adoUrl.includes('/pullrequest/')
-  };
+  try {
+    const url = new URL(adoUrl);
+    if (url.protocol !== 'https:' || url.hostname !== 'dev.azure.com' ||
+        url.port || url.username || url.password) return null;
+
+    const match = url.pathname.match(/^\/([^/]+)\/([^/]+)\/_git\/([^/]+)(?:\/(.*))?$/);
+    if (!match) return null;
+
+    const [adoOrg, projectName, repoName] = match.slice(1, 4).map(decodeURIComponent);
+    if ([adoOrg, projectName, repoName].some((part) => /[/\\\u0000-\u001f\u007f]/.test(part))) {
+      return null;
+    }
+    return {
+      adoOrg,
+      projectName,
+      repoName,
+      isPullRequest: /^pullrequest(?:\/|$)/.test(match[4] || '')
+    };
+  } catch (error) {
+    if (error instanceof TypeError || error instanceof URIError) return null;
+    throw error;
+  }
+}
+
+function isValidGitHubOrg(org) {
+  return typeof org === 'string' && org.length <= 39 &&
+    /^[a-z\d]+(?:-[a-z\d]+)*$/i.test(org);
 }
 
 // Strips the first matching excluded prefix from a repository name.
@@ -52,10 +69,11 @@ function stripExcludedKeywords(repoName, excludeKeywords) {
 
 function convertToGitHubUrl(adoUrl, settings) {
   const parsed = parseAdoUrl(adoUrl);
-  if (!parsed || !settings.githubOrg) return null;
+  if (!parsed || !settings || !isValidGitHubOrg(settings.githubOrg)) return null;
 
   const repoName = stripExcludedKeywords(parsed.repoName, settings.excludeKeywords);
-  const repoUrl = `https://github.com/${settings.githubOrg}/${parsed.projectName}-${repoName}`;
+  if (!repoName) return null;
+  const repoUrl = `https://github.com/${settings.githubOrg}/${encodeURIComponent(`${parsed.projectName}-${repoName}`)}`;
 
   if (parsed.isPullRequest) {
     // Migrated PRs are typically closed on GitHub, so link to the closed PR list.

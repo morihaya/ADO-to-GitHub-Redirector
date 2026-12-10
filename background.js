@@ -55,13 +55,13 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   if (info.menuItemId !== 'redirectToGitHub') return;
 
   const settings = await getSettings();
-  if (!settings.adoOrg || !settings.githubOrg) {
+  if (!settings.adoOrg || !isValidGitHubOrg(settings.githubOrg)) {
     // Open the settings page if not configured yet
     chrome.tabs.create({ url: chrome.runtime.getURL('popup.html') });
     return;
   }
 
-  const githubUrl = convertToGitHubUrl(tab.url, settings);
+  const githubUrl = convertToGitHubUrl(tab?.url, settings);
   if (githubUrl) {
     chrome.tabs.update(tab.id, { url: githubUrl });
   }
