@@ -40,7 +40,7 @@
 1. ブラウザツールバーの拡張機能アイコンをクリック
 2. 組織の詳細を入力：
    - **Azure DevOps Organization**: ADO組織名（例：`mycompany`）
-   - **GitHub Organization**: GitHub組織名（例：`mycompany-github`）
+   - **GitHub Organization**: GitHub組織名（例：`mycompany-github`。英数字と単独のハイフンのみ）
    - **Exclude Keywords**: ADOリポジトリ名から取り除くプレフィックス（カンマ区切り、デフォルト: `moved_`）
 3. 「Save Settings」をクリック
 
@@ -110,8 +110,8 @@ Exclude Keywords: moved_
 ### アーキテクチャ
 
 - **Manifest Version**: 3（最新のChrome拡張機能標準）
-- **Permissions**: `storage`, `activeTab`, `tabs`
-- **Host Permissions**: `dev.azure.com/*`, `github.com/*`
+- **Permissions**: `storage`, `tabs`, `contextMenus`
+- **Host Permissions**: `dev.azure.com/*`
 
 ### ファイル構造
 
@@ -137,7 +137,7 @@ Exclude Keywords: moved_
 ## 🔒 プライバシーとセキュリティ
 
 - **データ収集なし**: 拡張機能は個人データを収集または送信しません
-- **ローカル保存のみ**: すべての設定はブラウザにローカルで保存
+- **ブラウザストレージ**: 設定はブラウザの同期ストレージに保存され、サインイン中のブラウザアカウントと同期される場合があります
 - **最小限の権限**: コア機能に必要な権限のみを要求
 - **オープンソース**: すべてのコードはレビュー可能
 
@@ -166,8 +166,9 @@ Exclude Keywords: moved_
 
 1. リポジトリをクローン
 2. 変更を加える
-3. デベロッパーモードでブラウザでテスト
-4. プルリクエストを提出
+3. `node --test tests/*.test.js` を実行
+4. デベロッパーモードでブラウザでテスト
+5. プルリクエストを提出
 
 ## 📄 ライセンス
 

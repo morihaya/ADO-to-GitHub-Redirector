@@ -49,7 +49,7 @@ When organizations migrate from Azure DevOps Repos to GitHub, the old Azure DevO
 1. Click the extension icon in your browser toolbar
 2. Enter your organization details:
    - **Azure DevOps Organization**: Your ADO organization name (e.g., `mycompany`)
-   - **GitHub Organization**: Your GitHub organization name (e.g., `mycompany-github`)
+   - **GitHub Organization**: Your GitHub organization name (e.g., `mycompany-github`; letters, digits, and single hyphens only)
    - **Exclude Keywords**: Comma-separated prefixes stripped from the ADO repository name (default: `moved_`)
 3. Click "Save Settings"
 
@@ -119,8 +119,8 @@ When the extension detects a disabled repository, it shows a blue banner at the 
 ### Architecture
 
 - **Manifest Version**: 3 (latest Chrome extension standard)
-- **Permissions**: `storage`, `activeTab`, `tabs`
-- **Host Permissions**: `dev.azure.com/*`, `github.com/*`
+- **Permissions**: `storage`, `tabs`, `contextMenus`
+- **Host Permissions**: `dev.azure.com/*`
 
 ### Files Structure
 
@@ -146,7 +146,7 @@ When the extension detects a disabled repository, it shows a blue banner at the 
 ## 🔒 Privacy & Security
 
 - **No Data Collection**: The extension does not collect or transmit any personal data
-- **Local Storage Only**: All settings are stored locally in your browser
+- **Browser Storage**: Settings use browser sync storage and may synchronize with your signed-in browser account
 - **Minimal Permissions**: Only requests necessary permissions for core functionality
 - **Open Source**: All code is available for review
 
@@ -175,8 +175,9 @@ Contributions are welcome! Please feel free to submit issues, feature requests, 
 
 1. Clone the repository
 2. Make your changes
-3. Test in browser with developer mode
-4. Submit a pull request
+3. Run `node --test tests/*.test.js`
+4. Test in browser with developer mode
+5. Submit a pull request
 
 ## 📄 License
 

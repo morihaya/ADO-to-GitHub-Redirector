@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', async function() {
 
   // Get current tab URL
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  const currentUrl = tab.url;
+  const currentUrl = tab?.url;
 
   if (isADORepoUrl(currentUrl)) {
     currentUrlDiv.style.display = 'block';
@@ -42,6 +42,11 @@ document.addEventListener('DOMContentLoaded', async function() {
 
     if (!adoOrg || !githubOrg) {
       showStatus('Please fill in both organization names.', 'error');
+      return;
+    }
+
+    if (!isValidGitHubOrg(githubOrg)) {
+      showStatus('Please enter a valid GitHub organization name.', 'error');
       return;
     }
 
@@ -120,13 +125,14 @@ document.addEventListener('DOMContentLoaded', async function() {
             ">Cancel</button>
           </div>
           <div style="font-size: 12px; opacity: 0.8; max-width: 300px; word-break: break-all;">
-            Target: ${githubUrl}
+            Target: <span id="redirectTarget"></span>
           </div>
         </div>
       </div>
     `;
 
     document.body.appendChild(overlay);
+    document.getElementById('redirectTarget').textContent = githubUrl;
 
     let countdown = 3;
     const countdownElement = document.getElementById('countdown');

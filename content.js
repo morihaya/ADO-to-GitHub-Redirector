@@ -141,11 +141,9 @@
     }
   }).observe(document, { subtree: true, childList: true });
 
-  // Listen for messages from popup and background
+  // Listen for status queries from the background
   chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-    if (request.action === 'getCurrentUrl') {
-      sendResponse({ url: window.location.href });
-    } else if (request.action === 'checkRepoStatus') {
+    if (request.action === 'checkRepoStatus') {
       sendResponse({ isDisabled: isRepoDisabled() });
     }
   });
