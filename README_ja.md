@@ -170,6 +170,10 @@ Exclude Keywords: moved_
 4. デベロッパーモードでブラウザでテスト
 5. プルリクエストを提出
 
+### ストア用パッケージ
+
+リポジトリのルートで `bash build-extension.sh` を実行すると、Chrome用とEdge用のZIPが `dist/` に作成されます。バージョンは `manifest.json` から取得し、`README.md` と `LICENSE` は存在する場合に同梱します。実行時に既存の `build/` と `dist/` は置き換えられます。
+
 ## 📄 ライセンス
 
 このプロジェクトはオープンソースで、MITライセンスの下で利用可能です。

@@ -179,6 +179,10 @@ Contributions are welcome! Please feel free to submit issues, feature requests, 
 4. Test in browser with developer mode
 5. Submit a pull request
 
+### Store Packages
+
+Run `bash build-extension.sh` from the repository root to create Chrome and Edge ZIPs in `dist/`. The version comes from `manifest.json`; `README.md` and `LICENSE` are included when present. The script replaces the existing `build/` and `dist/` directories.
+
 ## 📄 License
 
 This project is open source and available under the MIT License.

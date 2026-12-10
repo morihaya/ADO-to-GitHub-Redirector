@@ -66,6 +66,12 @@ for file in "${REQUIRED_FILES[@]}"; do
     cp "$file" "$BUILD_DIR/"
 done
 
+for file in README.md LICENSE; do
+    if [[ -f "$file" ]]; then
+        cp "$file" "$BUILD_DIR/"
+    fi
+done
+
 # Remove development artifacts from build directory
 echo -e "${YELLOW}🧹 Removing development files...${NC}"
 find "$BUILD_DIR" -name ".git*" -delete 2>/dev/null || true
